@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acids, Bases, Neutralisation &amp; Titration - A-Level Chemistry</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration (strict bracket notation, zero dollar signs) -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            letter-spacing: -0.011em;
+        }
+        .font-mono-custom {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .canvas-container {
+            position: relative;
+            background: #064e3b;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid #047857;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+        }
+        .derivation-block {
+            background: #f0fdf4;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid #bbf7d0;
+            line-height: 1.8;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(187, 247, 208, 0.75);
+            box-shadow: 0 4px 20px -2px rgba(6, 78, 59, 0.05), 0 2px 6px -1px rgba(6, 78, 59, 0.03);
+        }
+        .glass-card-accent {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(134, 239, 172, 0.85);
+            box-shadow: 0 10px 25px -3px rgba(6, 78, 59, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-emerald-50/70 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-b from-emerald-950 via-emerald-900 to-teal-950 text-white py-12 px-6 shadow-xl border-b border-emerald-500/20">
+        <div class="max-w-5xl mx-auto space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-mono-custom font-semibold tracking-wider text-emerald-300 uppercase bg-emerald-900/60 px-3.5 py-1.5 rounded-full border border-emerald-500/30">
+                    A-Level Chemistry &bull; OCR &bull; AQA &bull; Edexcel &bull; IB DP
+                </span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-emerald-100 via-teal-200 to-emerald-400">
+                Acids, Bases, Neutralisation &amp; Titration
+            </h1>
+            <div class="flex flex-wrap gap-2 pt-1">
+                <span class="bg-emerald-900/50 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-700/60 font-medium">Strong &amp; Weak Acids</span>
+                <span class="bg-emerald-900/50 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-700/60 font-medium">Bases &amp; Alkalis</span>
+                <span class="bg-emerald-900/50 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-700/60 font-medium">Neutralisation</span>
+                <span class="bg-emerald-900/50 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-700/60 font-medium">Standard Solution</span>
+                <span class="bg-emerald-900/50 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-700/60 font-medium">Concordant Titres</span>
+                <span class="bg-emerald-900/50 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-700/60 font-medium">Indicators</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto py-10 px-6 space-y-12">
+
+        <!-- Learning Objectives Card -->
+        <section class="glass-card-accent p-6 rounded-2xl">
+            <h2 class="text-base font-bold text-emerald-900 flex items-center gap-2 mb-3">
+                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Core Specification Learning Objectives
+            </h2>
+            <ul class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs text-slate-700 leading-relaxed">
+                <li class="bg-white/80 p-3.5 rounded-xl border border-emerald-200/80 shadow-xs">
+                    <span class="text-emerald-700 font-bold block mb-1 uppercase tracking-wide text-[11px]">1. Strong &amp; Weak Acids</span>
+                    Define acids as proton (\(\text{H}^+\)) donors and distinguish between complete dissociation in strong acids and partial reversible dissociation in weak acids.
+                </li>
+                <li class="bg-white/80 p-3.5 rounded-xl border border-emerald-200/80 shadow-xs">
+                    <span class="text-emerald-700 font-bold block mb-1 uppercase tracking-wide text-[11px]">2. Bases, Alkalis &amp; Neutralisation</span>
+                    Classify metal oxides, hydroxides, carbonates, and ammonia as bases, and construct full and net ionic equations (\(\text{H}^+ + \text{OH}^- \to \text{H}_2\text{O}\)).
+                </li>
+                <li class="bg-white/80 p-3.5 rounded-xl border border-emerald-200/80 shadow-xs">
+                    <span class="text-emerald-700 font-bold block mb-1 uppercase tracking-wide text-[11px]">3. Standard Solutions &amp; Titrations</span>
+                    Describe how to prepare a standard solution, select suitable indicators, record burette readings to \(\pm 0.05\text{ cm}^3\), and perform titration calculations.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Acids — Strong vs Weak Dissociation -->
+        <section class="space-y-5">
+            <div class="border-b border-emerald-300 pb-2">
+                <h2 class="text-xl md:text-2xl font-bold text-emerald-950 flex items-center gap-2.5">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold font-mono-custom">01</span>
+                    Acids: Strong vs. Weak Dissociation
+                </h2>
+            </div>
+
+            <p class="text-sm text-slate-700 leading-relaxed">
+                **Acids** are compounds that, when dissolved in aqueous solution, release hydrogen ions (\(\text{H}^+\), i.e., proton donors). Their strength depends on the extent of ionisation in water—not on their concentration.
+            </p>
+
+            <!-- Strong vs Weak Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+                <div class="glass-card p-5 rounded-2xl space-y-3 border-l-4 border-rose-500">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-rose-100 text-rose-900 text-xs px-2.5 py-1 rounded-full font-bold font-mono-custom">Strong Acids</span>
+                        <span class="text-[11px] font-mono-custom text-slate-500">\(100\%\) Dissociation</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Complete Ionisation in Water</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Strong acids **completely dissociate** in aqueous solution, releasing all available \(\text{H}^+\) ions. Most common inorganic mineral acids are strong acids: \(\text{HCl}, \text{H}_2\text{SO}_4, \text{HNO}_3\).
+                    </p>
+                    <div class="p-3 bg-rose-50/70 rounded-xl border border-rose-200 font-mono-custom text-center text-slate-900 font-bold">
+                        \[\text{HCl}_{(aq)} \longrightarrow \text{H}^+_{(aq)} + \text{Cl}^-_{(aq)}\]
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl space-y-3 border-l-4 border-amber-500">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-amber-100 text-amber-900 text-xs px-2.5 py-1 rounded-full font-bold font-mono-custom">Weak Acids</span>
+                        <span class="text-[11px] font-mono-custom text-slate-500">\(&lt;5\%\) Dissociation</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">Partial Reversible Ionisation</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Weak acids **partially dissociate** in aqueous solution, establishing a dynamic equilibrium. Most organic carboxylic acids are weak acids: methanoic acid (\(\text{HCOOH}\)) and ethanoic acid (\(\text{CH}_3\text{COOH}\)).
+                    </p>
+                    <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200 font-mono-custom text-center text-slate-900 font-bold">
+                        \[\text{CH}_3\text{COOH}_{(aq)} \rightleftharpoons \text{H}^+_{(aq)} + \text{CH}_3\text{COO}^-_{(aq)}\]
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Acid Dissociation Particle Simulation -->
+            <div class="glass-card-accent p-6 rounded-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+                    <h3 class="font-bold text-base text-emerald-950">Interactive Acid Dissociation Particle Explorer</h3>
+                    <span class="text-xs font-mono-custom text-emerald-700 font-semibold">Equimolar \(0.10\text{ mol dm}^{-3}\) Comparison</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 canvas-container h-64 bg-slate-950 p-4 flex flex-col justify-between">
+                        <div class="flex justify-between items-center text-xs font-mono-custom bg-black/60 px-3 py-1.5 rounded-lg border border-emerald-800/50 text-white">
+                            <div>Acid: <span id="acid-sim-name" class="text-rose-400 font-bold">Hydrochloric Acid (HCl)</span></div>
+                            <div>Measured \(\text{pH}\): <span id="acid-sim-ph" class="text-amber-300 font-bold">1.00</span></div>
+                        </div>
+
+                        <div class="relative w-full h-44 flex items-center justify-center">
+                            <svg width="340" height="165" viewBox="0 0 340 165" id="svg-acid-beaker">
+                                <!-- Beaker Glass -->
+                                <path d="M 75 15 L 85 150 L 255 150 L 265 15" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+                                <rect x="83" y="45" width="174" height="104" fill="#0284c7" fill-opacity="0.22" />
+                                <line x1="82" y1="45" x2="258" y2="45" stroke="#38bdf8" stroke-width="1.5" />
+                                <!-- Particles injected by JS -->
+                                <g id="grp-acid-particles"></g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3 text-xs">
+                        <div class="flex gap-2">
+                            <button id="btn-acid-strong" onclick="setAcidType('strong')" class="flex-1 py-2.5 px-3 rounded-xl font-bold border transition bg-emerald-700 text-white border-emerald-600 shadow-xs">
+                                Strong Acid (\(\text{HCl}\))
+                            </button>
+                            <button id="btn-acid-weak" onclick="setAcidType('weak')" class="flex-1 py-2.5 px-3 rounded-xl font-bold border transition bg-white hover:bg-emerald-50 text-slate-700 border-emerald-200">
+                                Weak Acid (\(\text{CH}_3\text{COOH}\))
+                            </button>
+                        </div>
+
+                        <div class="bg-white/95 p-4 rounded-xl border border-emerald-200 space-y-2 font-mono-custom text-[11px]">
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">Dissociation Extent:</span>
+                                <span class="font-bold text-slate-900" id="acid-stat-dissoc">100% (Complete)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">Free \([\text{H}^+_{(aq)}]\) Ions:</span>
+                                <span class="font-bold text-rose-600" id="acid-stat-hplus">0.100 mol dm⁻³</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">Electrical Conductivity:</span>
+                                <span class="font-bold text-emerald-700" id="acid-stat-cond">High (Bright Bulb)</span>
+                            </div>
+                            <p class="font-sans text-slate-600 pt-2 border-t border-emerald-100 leading-relaxed" id="acid-stat-desc">
+                                Every \(\text{HCl}\) molecule splits completely into \(\text{H}^+\) and \(\text{Cl}^-\) ions. The high concentration of mobile ions yields a low \(\text{pH}\) (\(1.0\)) and vigorous reaction with metals and carbonates.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typical Reactions of Acids -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="glass-card p-4 rounded-xl space-y-1.5 border border-emerald-200">
+                    <span class="bg-rose-100 text-rose-900 font-bold px-2 py-0.5 rounded-full text-[11px]">1. Acid + Metal</span>
+                    <p class="font-semibold text-slate-900 pt-1">\[\text{Acid} + \text{Metal} \to \text{Salt} + \text{H}_{2(g)}\]</p>
+                    <p class="text-slate-600 font-mono-custom text-[11px]">\(\text{Mg}_{(s)} + 2\text{HCl}_{(aq)} \to \text{MgCl}_{2(aq)} + \text{H}_{2(g)}\)</p>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl space-y-1.5 border border-emerald-200">
+                    <span class="bg-sky-100 text-sky-900 font-bold px-2 py-0.5 rounded-full text-[11px]">2. Acid + Carbonate</span>
+                    <p class="font-semibold text-slate-900 pt-1">\[\text{Acid} + \text{Carbonate} \to \text{Salt} + \text{H}_2\text{O} + \text{CO}_2\]</p>
+                    <p class="text-slate-600 font-mono-custom text-[11px]">\(\text{CaCO}_{3(s)} + 2\text{HNO}_{3(aq)} \to \text{Ca}(\text{NO}_3)_{2(aq)} + \text{H}_2\text{O}_{(l)} + \text{CO}_{2(g)}\)</p>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl space-y-1.5 border border-emerald-200">
+                    <span class="bg-emerald-100 text-emerald-900 font-bold px-2 py-0.5 rounded-full text-[11px]">3. Acid + Base / Alkali</span>
+                    <p class="font-semibold text-slate-900 pt-1">\[\text{Acid} + \text{Base} \to \text{Salt} + \text{H}_2\text{O}_{(l)}\]</p>
+                    <p class="text-slate-600 font-mono-custom text-[11px]">\(2\text{NaOH}_{(aq)} + \text{H}_2\text{SO}_{4(aq)} \to \text{Na}_2\text{SO}_{4(aq)} + 2\text{H}_2\text{O}_{(l)}\)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Bases, Alkalis & Neutralisation -->
+        <section class="space-y-5">
+            <div class="border-b border-emerald-300 pb-2">
+                <h2 class="text-xl md:text-2xl font-bold text-emerald-950 flex items-center gap-2.5">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold font-mono-custom">02</span>
+                    Bases, Alkalis &amp; Neutralisation
+                </h2>
+            </div>
+
+            <p class="text-sm text-slate-700 leading-relaxed">
+                A **base** is a proton (\(\text{H}^+\)) acceptor that neutralises an acid to form a salt. Common bases include **metal oxides**, **metal hydroxides**, **metal carbonates**, and **ammonia (\(\text{NH}_3\))**. An **alkali** is a soluble base that dissolves in water to release hydroxide ions (\(\text{OH}^-\)):
+            </p>
+
+            <div class="derivation-block text-center space-y-2">
+                <span class="text-xs uppercase font-mono-custom font-bold text-emerald-800 tracking-wider block">Net Ionic Equation for Neutralisation</span>
+                <div class="text-xl sm:text-2xl font-bold text-slate-900 font-mono-custom">
+                    \[\text{H}^+_{(aq)} + \text{OH}^-_{(aq)} \longrightarrow \text{H}_2\text{O}_{(l)}\]
+                </div>
+                <p class="text-xs text-slate-600">
+                    Spectator ions (such as \(\text{Na}^+, \text{K}^+, \text{Cl}^-, \text{NO}_3^-\)) remain unchanged in aqueous solution and cancel out.
+                </p>
+            </div>
+
+            <!-- Common Bases Classification Table -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+                <div class="glass-card p-5 rounded-2xl space-y-2 border-t-4 border-rose-400">
+                    <h3 class="font-bold text-slate-900 text-sm">Metal Oxides (Insoluble Bases)</h3>
+                    <p class="text-slate-600">React with acids to form salt and water only:</p>
+                    <div class="grid grid-cols-2 gap-1.5 font-mono-custom text-[11px] bg-rose-50/60 p-3 rounded-xl border border-rose-200">
+                        <span>\(\text{Na}_2\text{O}\)</span><span>\(\text{K}_2\text{O}\)</span>
+                        <span>\(\text{CaO}\)</span><span>\(\text{MgO}\)</span>
+                        <span>\(\text{CuO}\)</span><span>\(\text{ZnO}\)</span>
+                        <span>\(\text{FeO}\)</span><span>\(\text{Fe}_2\text{O}_3\)</span>
+                        <span>\(\text{BaO}\)</span><span>\(\text{Al}_2\text{O}_3\)</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl space-y-2 border-t-4 border-sky-400">
+                    <h3 class="font-bold text-slate-900 text-sm">Metal Carbonates</h3>
+                    <p class="text-slate-600">React with acids with effervescence (\(\text{CO}_2\)):</p>
+                    <div class="grid grid-cols-2 gap-1.5 font-mono-custom text-[11px] bg-sky-50/60 p-3 rounded-xl border border-sky-200">
+                        <span>\(\text{Na}_2\text{CO}_3\)</span><span>\(\text{K}_2\text{CO}_3\)</span>
+                        <span>\(\text{CaCO}_3\)</span><span>\(\text{MgCO}_3\)</span>
+                        <span>\(\text{CuCO}_3\)</span><span>\(\text{ZnCO}_3\)</span>
+                        <span>\(\text{FeCO}_3\)</span><span>\(\text{BaCO}_3\)</span>
+                        <span>\(\text{Fe}_2(\text{CO}_3)_3\)</span><span>\(\text{Al}_2(\text{CO}_3)_3\)</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl space-y-2 border-t-4 border-emerald-500">
+                    <h3 class="font-bold text-slate-900 text-sm">Alkalis (Soluble Bases)</h3>
+                    <p class="text-slate-600">Release \(\text{OH}^-_{(aq)}\) ions in aqueous solution:</p>
+                    <div class="grid grid-cols-2 gap-1.5 font-mono-custom text-[11px] bg-emerald-50/70 p-3 rounded-xl border border-emerald-200">
+                        <span>\(\text{NaOH}\)</span><span>\(\text{KOH}\)</span>
+                        <span>\(\text{Ca(OH)}_2\)</span><span>\(\text{Ba(OH)}_2\)</span>
+                        <span>\(\text{Mg(OH)}_2\)</span><span>\(\text{LiOH}\)</span>
+                        <span class="font-bold text-emerald-900">\(\text{NH}_{3(aq)}\)</span><span>\(\text{Cu(OH)}_2^*\)</span>
+                    </div>
+                    <p class="text-[10px] text-slate-500 italic">Note: \(\text{NH}_{3(g)} + \text{H}_2\text{O}_{(l)} \rightleftharpoons \text{NH}_4^+_{(aq)} + \text{OH}^-_{(aq)}\).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Standard Solutions & Acid-Base Titration Lab -->
+        <section class="space-y-5">
+            <div class="border-b border-emerald-300 pb-2">
+                <h2 class="text-xl md:text-2xl font-bold text-emerald-950 flex items-center gap-2.5">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold font-mono-custom">03</span>
+                    Preparing Standard Solutions &amp; Acid-Base Titration
+                </h2>
+            </div>
+
+            <!-- 8-Step Standard Solution Preparation -->
+            <div class="glass-card p-6 rounded-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+                    <h3 class="font-bold text-base text-emerald-950">8-Step Standard Solution Preparation Workflow</h3>
+                    <span class="text-xs font-mono-custom text-emerald-700 font-semibold">Volumetric Flask Tolerance: \(250 \pm 0.30\text{ cm}^3\)</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div class="p-3 bg-rose-50/70 rounded-xl border border-rose-200 space-y-1">
+                        <span class="font-bold text-rose-900 block font-mono-custom">1. Calculate Mass</span>
+                        <p class="text-slate-600 text-[11px]">Compute \(n = c \times V\) and \(m = n \times M_r\) (e.g., \(2.65\text{ g }\text{Na}_2\text{CO}_3\) for \(250\text{ cm}^3\) of \(0.100\text{ mol dm}^{-3}\)).</p>
+                    </div>
+                    <div class="p-3 bg-sky-50/70 rounded-xl border border-sky-200 space-y-1">
+                        <span class="font-bold text-sky-900 block font-mono-custom">2. Dissolve Solid</span>
+                        <p class="text-slate-600 text-[11px]">Weigh by difference in a weighing boat, transfer to a beaker, and dissolve completely in distilled water with a glass stirring rod.</p>
+                    </div>
+                    <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200 space-y-1">
+                        <span class="font-bold text-amber-900 block font-mono-custom">3. Transfer via Funnel</span>
+                        <p class="text-slate-600 text-[11px]">Pour the solution carefully through a glass funnel into a clean \(250\text{ cm}^3\) volumetric flask.</p>
+                    </div>
+                    <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200 space-y-1">
+                        <span class="font-bold text-emerald-900 block font-mono-custom">4. Rinse Glassware</span>
+                        <p class="text-slate-600 text-[11px]">Rinse the beaker, stirring rod, and funnel with distilled water, adding all washings into the flask.</p>
+                    </div>
+                    <div class="p-3 bg-purple-50/70 rounded-xl border border-purple-200 space-y-1">
+                        <span class="font-bold text-purple-900 block font-mono-custom">5. Make Up to Mark</span>
+                        <p class="text-slate-600 text-[11px]">Add distilled water dropwise near the graduation line until the <strong>bottom of the meniscus</strong> sits exactly on the mark at eye level.</p>
+                    </div>
+                    <div class="p-3 bg-orange-50/70 rounded-xl border border-orange-200 space-y-1">
+                        <span class="font-bold text-orange-900 block font-mono-custom">6. Stopper &amp; Invert</span>
+                        <p class="text-slate-600 text-[11px]">Insert the stopper tightly and invert the volumetric flask at least \(10\) times to ensure a uniform homogeneous concentration.</p>
+                    </div>
+                    <div class="p-3 bg-pink-50/70 rounded-xl border border-pink-200 space-y-1">
+                        <span class="font-bold text-pink-900 block font-mono-custom">7. Label Flask</span>
+                        <p class="text-slate-600 text-[11px]">Clearly label the flask with the exact chemical formula, concentration (\(0.100\text{ mol dm}^{-3}\)), date, and hazard symbols.</p>
+                    </div>
+                    <div class="p-3 bg-teal-50/70 rounded-xl border border-teal-200 space-y-1">
+                        <span class="font-bold text-teal-900 block font-mono-custom">8. Apparatus Tolerance</span>
+                        <p class="text-slate-600 text-[11px]">Pipette (\(25 \pm 0.06\text{ cm}^3\)), Burette (\(50 \pm 0.10\text{ cm}^3\), read to \(\pm 0.05\text{ cm}^3\)).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-Step Method of Acid-Base Titration (from presentation) -->
+            <div class="glass-card p-6 rounded-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+                    <h3 class="font-bold text-base text-emerald-950">Method of Acid-Base Titration</h3>
+                    <span class="text-xs font-mono-custom text-emerald-700 font-semibold">Aim: Determine exact reacting volume (\(\text{H}^+_{(aq)} + \text{OH}^-_{(aq)} \to \text{H}_2\text{O}_{(l)}\))</span>
+                </div>
+
+                <!-- Apparatus & Tolerances Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono-custom">
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 text-center">
+                        <span class="font-bold text-emerald-950 block">10 cm³ Pipette</span>
+                        <span class="text-[11px] text-slate-600">Tolerance: \(\pm 0.04\text{ cm}^3\)</span>
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 text-center">
+                        <span class="font-bold text-emerald-950 block">25 cm³ Pipette</span>
+                        <span class="text-[11px] text-slate-600">Tolerance: \(\pm 0.06\text{ cm}^3\)</span>
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 text-center">
+                        <span class="font-bold text-emerald-950 block">50 cm³ Burette</span>
+                        <span class="text-[11px] text-slate-600">Tolerance: \(\pm 0.10\text{ cm}^3\)</span>
+                    </div>
+                    <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 text-center">
+                        <span class="font-bold text-emerald-950 block">Reading Precision</span>
+                        <span class="text-[11px] text-slate-600">Nearest \(\pm 0.05\text{ cm}^3\)</span>
+                    </div>
+                </div>
+
+                <!-- 7-Step Titration Procedure -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200 space-y-1">
+                        <span class="font-bold text-amber-900 block font-mono-custom">1. Trial Titration</span>
+                        <p class="text-slate-600 text-[11px]">Carry out a quick, rough trial titration first to find the approximate end-point titre volume.</p>
+                    </div>
+                    <div class="p-3 bg-rose-50/70 rounded-xl border border-rose-200 space-y-1">
+                        <span class="font-bold text-rose-900 block font-mono-custom">2. Pipette Aliquot</span>
+                        <p class="text-slate-600 text-[11px]">Add a measured fixed volume (e.g. \(25.0\text{ cm}^3\)) of one solution to a clean conical flask using a pipette and safety filler.</p>
+                    </div>
+                    <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200 space-y-1">
+                        <span class="font-bold text-emerald-900 block font-mono-custom">3. Add Indicator</span>
+                        <p class="text-slate-600 text-[11px]">Add a few drops (\(2\text{–}3\text{ drops}\)) of a suitable indicator (e.g., phenolphthalein or methyl orange) to the conical flask.</p>
+                    </div>
+                    <div class="p-3 bg-sky-50/70 rounded-xl border border-sky-200 space-y-1">
+                        <span class="font-bold text-sky-900 block font-mono-custom">4. Fill Burette</span>
+                        <p class="text-slate-600 text-[11px]">Rinse and fill the burette with the other solution (ensuring the jet tip is filled) and record the initial reading to the nearest \(0.05\text{ cm}^3\) (e.g. \(24.05\text{ cm}^3\)).</p>
+                    </div>
+                    <div class="p-3 bg-pink-50/70 rounded-xl border border-pink-200 space-y-1">
+                        <span class="font-bold text-pink-900 block font-mono-custom">5. Run &amp; Swirl</span>
+                        <p class="text-slate-600 text-[11px]">Run the solution from the burette into the conical flask while continuously swirling the flask over a white tile.</p>
+                    </div>
+                    <div class="p-3 bg-lime-50/70 rounded-xl border border-lime-200 space-y-1">
+                        <span class="font-bold text-lime-900 block font-mono-custom">6. Dropwise at End Point</span>
+                        <p class="text-slate-600 text-[11px]">Continue adding dropwise as the end point is approached until a single drop causes a permanent indicator colour change.</p>
+                    </div>
+                    <div class="p-3 bg-indigo-50/70 rounded-xl border border-indigo-200 space-y-1 sm:col-span-2">
+                        <span class="font-bold text-indigo-900 block font-mono-custom">7. Final Reading &amp; Concordant Titres</span>
+                        <p class="text-slate-600 text-[11px]">
+                            Record the final burette reading (e.g. \(48.75\text{ cm}^3\)). Calculate \(\text{Titre} = \text{Final reading} - \text{Initial reading}\). Repeat until at least two accurate titres are <strong>concordant</strong> (agreeing within \(0.10\text{ cm}^3\)).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sample Concordant Titre Log Table -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/80 text-xs">
+                    <div class="md:col-span-5 space-y-1">
+                        <span class="font-bold text-emerald-950 block">Sample Titration Log &amp; Concordancy</span>
+                        <p class="text-slate-600 text-[11px] leading-relaxed">
+                            In the sample log, the Trial (\(24.60\text{ cm}^3\)) is discarded. Runs 1, 2, and 3 (\(24.85\), \(24.80\), and \(24.85\text{ cm}^3\)) all lie within \(0.10\text{ cm}^3\) of each other and are concordant.
+                        </p>
+                    </div>
+                    <div class="md:col-span-7 overflow-x-auto">
+                        <table class="w-full text-center border-collapse font-mono-custom text-[11px] bg-white">
+                            <thead>
+                                <tr class="bg-emerald-100/80 text-emerald-950">
+                                    <th class="p-1.5 border border-emerald-200">Titration</th>
+                                    <th class="p-1.5 border border-emerald-200">Trial</th>
+                                    <th class="p-1.5 border border-emerald-200">Run 1</th>
+                                    <th class="p-1.5 border border-emerald-200">Run 2</th>
+                                    <th class="p-1.5 border border-emerald-200">Run 3</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="p-1.5 border border-emerald-200 font-bold">Titre / cm³</td>
+                                    <td class="p-1.5 border border-emerald-200 text-rose-600 line-through">24.60</td>
+                                    <td class="p-1.5 border border-emerald-200 text-emerald-800 font-bold">24.85</td>
+                                    <td class="p-1.5 border border-emerald-200 text-emerald-800 font-bold">24.80</td>
+                                    <td class="p-1.5 border border-emerald-200 text-emerald-800 font-bold">24.85</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Burette Titration Simulation -->
+            <div class="glass-card-accent p-6 rounded-2xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200 pb-3">
+                    <div>
+                        <h3 class="font-bold text-base text-emerald-950 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                            Interactive Acid-Base Burette Titration
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Titrate \(0.200\text{ mol dm}^{-3}\) \(\text{HCl}\) from the burette against \(25.0\text{ cm}^3\) of \(0.180\text{ mol dm}^{-3}\) \(\text{NaOH}\) (Equivalence point = \(22.50\text{ cm}^3\)).</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-semibold text-slate-700">Indicator:</label>
+                        <select id="titration-indicator" class="bg-emerald-50 border border-emerald-300 rounded-lg p-1.5 text-xs font-bold text-emerald-950 outline-none" onchange="updateTitrationVisuals()">
+                            <option value="phenolphthalein" selected>Phenolphthalein (pH 8.2 – 10.0)</option>
+                            <option value="methylorange">Methyl Orange (pH 3.1 – 4.4)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left: Interactive Burette & Conical Flask Workbench -->
+                    <div class="lg:col-span-6 canvas-container h-80 bg-slate-950 p-4 flex flex-col justify-between">
+                        <div class="flex justify-between items-center text-xs font-mono-custom bg-black/60 px-3 py-1.5 rounded-lg border border-emerald-800/50 text-white">
+                            <div>Burette Reading: <span id="tit-burette-read" class="text-amber-300 font-bold">0.00 cm³</span></div>
+                            <div>Flask \(\text{pH}\): <span id="tit-flask-ph" class="text-emerald-300 font-bold">13.26</span></div>
+                        </div>
+
+                        <div class="relative w-full h-52 flex items-center justify-center">
+                            <svg width="320" height="200" viewBox="0 0 320 200" id="svg-titration-rig">
+                                <!-- Retort Stand -->
+                                <rect x="75" y="185" width="170" height="6" rx="2" fill="#475569" />
+                                <rect x="95" y="10" width="5" height="175" fill="#64748b" />
+                                <!-- Clamp -->
+                                <rect x="95" y="55" width="60" height="5" fill="#94a3b8" />
+
+                                <!-- Burette Tube -->
+                                <rect x="152" y="8" width="16" height="105" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5" />
+                                <!-- Liquid inside Burette -->
+                                <rect id="svg-burette-liquid" x="153.5" y="12" width="13" height="95" fill="#38bdf8" fill-opacity="0.6" />
+                                <!-- Graduation Ticks -->
+                                <line x1="162" y1="20" x2="168" y2="20" stroke="#cbd5e1" stroke-width="1" />
+                                <line x1="162" y1="40" x2="168" y2="40" stroke="#cbd5e1" stroke-width="1" />
+                                <line x1="162" y1="60" x2="168" y2="60" stroke="#cbd5e1" stroke-width="1" />
+                                <line x1="162" y1="80" x2="168" y2="80" stroke="#cbd5e1" stroke-width="1" />
+                                <line x1="162" y1="100" x2="168" y2="100" stroke="#cbd5e1" stroke-width="1" />
+
+                                <!-- Stopcock Tap -->
+                                <rect x="148" y="113" width="24" height="5" rx="1" fill="#f43f5e" />
+                                <polygon points="157,118 163,118 160,128" fill="#cbd5e1" />
+
+                                <!-- Falling Droplet -->
+                                <circle id="svg-tit-drop" cx="160" cy="133" r="2.5" fill="#38bdf8" class="hidden" />
+
+                                <!-- White Tile -->
+                                <rect x="120" y="180" width="80" height="5" rx="1" fill="#f8fafc" />
+
+                                <!-- Conical Flask -->
+                                <path d="M 150 132 L 170 132 L 192 178 L 128 178 Z" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.8" />
+                                <!-- Coloured Solution inside Flask -->
+                                <path id="svg-flask-solution" d="M 136 160 L 184 160 L 190 177 L 130 177 Z" fill="#ec4899" fill-opacity="0.75" class="transition-colors duration-300" />
+                            </svg>
+                        </div>
+
+                        <!-- Titration Controls -->
+                        <div class="grid grid-cols-4 gap-1.5 text-xs font-sans">
+                            <button onclick="addTitrant(2.0)" class="py-1.5 px-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-lg transition">+2.00 cm³</button>
+                            <button onclick="addTitrant(0.5)" class="py-1.5 px-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-lg transition">+0.50 cm³</button>
+                            <button onclick="addTitrant(0.05)" class="py-1.5 px-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg transition">+0.05 (Drop)</button>
+                            <button onclick="resetTitration()" class="py-1.5 px-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-lg transition">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Indicator Reference & Concordant Titre Log -->
+                    <div class="lg:col-span-6 space-y-3 text-xs">
+                        <!-- Indicator Colour Comparison Table -->
+                        <div class="bg-white/95 p-4 rounded-xl border border-emerald-200 space-y-2 shadow-xs">
+                            <span class="font-bold text-slate-900 block text-xs uppercase tracking-wider">Indicator Colour Transition Table</span>
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-emerald-100/70 text-emerald-950">
+                                        <th class="p-2 border border-emerald-200">Indicator</th>
+                                        <th class="p-2 border border-emerald-200">Acid Colour</th>
+                                        <th class="p-2 border border-emerald-200">Base Colour</th>
+                                        <th class="p-2 border border-emerald-200">pH Range</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-emerald-100">
+                                    <tr>
+                                        <td class="p-2 border border-emerald-200 font-bold">Phenolphthalein</td>
+                                        <td class="p-2 border border-emerald-200 text-slate-500">Colourless</td>
+                                        <td class="p-2 border border-emerald-200 font-bold text-pink-600">Pink</td>
+                                        <td class="p-2 border border-emerald-200 font-mono-custom">8.2 – 10.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-emerald-200 font-bold">Methyl Orange</td>
+                                        <td class="p-2 border border-emerald-200 font-bold text-rose-600">Red</td>
+                                        <td class="p-2 border border-emerald-200 font-bold text-amber-500">Yellow</td>
+                                        <td class="p-2 border border-emerald-200 font-mono-custom">3.1 – 4.4</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Concordant Titre Rules -->
+                        <div class="p-4 bg-emerald-50/80 rounded-xl border border-emerald-200 space-y-1.5 text-slate-700 leading-relaxed">
+                            <strong class="text-emerald-950 block font-bold">Examiner Titration Rules:</strong>
+                            <ul class="list-disc pl-4 space-y-1 text-[11px]">
+                                <li>Always record burette readings to **2 decimal places** ending in **0 or 5** (e.g., \(22.10\text{ cm}^3\) or \(22.15\text{ cm}^3\)).</li>
+                                <li>**Concordant titres** are titres within **\(0.10\text{ cm}^3\)** of each other.</li>
+                                <li>Never include the rough **Trial** titration when calculating the mean titre!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Worked Examples -->
+        <section class="space-y-5">
+            <div class="border-b border-emerald-300 pb-2">
+                <h2 class="text-xl md:text-2xl font-bold text-emerald-950 flex items-center gap-2.5">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold font-mono-custom">04</span>
+                    Worked Examples
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Worked Example 1: Dilution Titration -->
+                <div class="glass-card-accent p-6 rounded-2xl space-y-3 text-xs">
+                    <span class="bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-full font-bold font-mono-custom">Worked Example 1 &bull; Dilution Factor</span>
+                    <h3 class="font-bold text-sm text-slate-900">Determining Original Concentration of \(\text{H}_2\text{SO}_4\)</h3>
+                    <p class="text-slate-700 leading-relaxed">
+                        \(25.0\text{ cm}^3\) of \(\text{H}_2\text{SO}_4\) was diluted to \(250.0\text{ cm}^3\) in a volumetric flask. This diluted acid was titrated against \(25.0\text{ cm}^3\) of \(0.200\text{ mol dm}^{-3}\) \(\text{NaOH}\). Titres obtained: **Trial = \(22.60\text{ cm}^3\)**, **Run 1 = \(22.10\text{ cm}^3\)**, **Run 2 = \(22.15\text{ cm}^3\)**.
+                    </p>
+                    <div class="derivation-block font-mono-custom space-y-1.5 text-[11px]">
+                        <div><strong>1. Mean Concordant Titre (exclude Trial):</strong></div>
+                        <div>\[\text{Mean Titre} = \frac{22.10 + 22.15}{2} = \mathbf{22.125\text{ cm}^3}\]</div>
+                        <div><strong>2. Moles of \(\text{NaOH}\):</strong></div>
+                        <div>\[n(\text{NaOH}) = 0.200 \times \frac{25.0}{1000} = 0.00500\text{ mol}\]</div>
+                        <div><strong>3. Stoichiometric Ratio (\(2\text{NaOH} : 1\text{H}_2\text{SO}_4\)):</strong></div>
+                        <div>\[n(\text{H}_2\text{SO}_4)_{\text{diluted}} = \frac{0.00500}{2} = 0.00250\text{ mol}\]</div>
+                        <div><strong>4. Concentration of Diluted &amp; Original Acid:</strong></div>
+                        <div>\[c_{\text{diluted}} = \frac{0.00250}{0.022125} = 0.113\text{ mol dm}^{-3}\]</div>
+                        <div class="text-emerald-900 font-bold">\[c_{\text{original}} = 0.113 \times \frac{250}{25} = \mathbf{1.13\text{ mol dm}^{-3}}\]</div>
+                    </div>
+                </div>
+
+                <!-- Worked Example 2: Hydrated Sodium Carbonate -->
+                <div class="glass-card-accent p-6 rounded-2xl space-y-3 text-xs">
+                    <span class="bg-teal-100 text-teal-900 px-2.5 py-1 rounded-full font-bold font-mono-custom">Worked Example 2 &bull; Water of Crystallisation</span>
+                    <h3 class="font-bold text-sm text-slate-900">Formula of Hydrated \(\text{Na}_2\text{CO}_3 \cdot x\text{H}_2\text{O}\)</h3>
+                    <p class="text-slate-700 leading-relaxed">
+                        \(3.50\text{ g}\) of \(\text{Na}_2\text{CO}_3 \cdot x\text{H}_2\text{O}\) was dissolved and made up to \(250.0\text{ cm}^3\). A \(25.0\text{ cm}^3\) sample required \(24.50\text{ cm}^3\) of \(0.100\text{ mol dm}^{-3}\) \(\text{HCl}\) for neutralisation: \(\text{Na}_2\text{CO}_3 + 2\text{HCl} \to 2\text{NaCl} + \text{CO}_2 + \text{H}_2\text{O}\).
+                    </p>
+                    <div class="derivation-block font-mono-custom space-y-1.5 text-[11px]">
+                        <div><strong>1. Moles of \(\text{HCl}\) &amp; \(\text{Na}_2\text{CO}_3\) in \(25.0\text{ cm}^3\):</strong></div>
+                        <div>\[n(\text{HCl}) = 0.100 \times 0.0245 = 0.00245\text{ mol}\]</div>
+                        <div>\[n(\text{Na}_2\text{CO}_3)_{25\text{ cm}^3} = \frac{0.00245}{2} = 0.001225\text{ mol}\]</div>
+                        <div><strong>2. Total Moles in \(250.0\text{ cm}^3\) Volumetric Flask:</strong></div>
+                        <div>\[n(\text{Na}_2\text{CO}_3)_{\text{total}} = 0.001225 \times 10 = 0.01225\text{ mol}\]</div>
+                        <div><strong>3. Molar Mass of Hydrated Salt &amp; \(x\):</strong></div>
+                        <div>\[M_r(\text{hydrated}) = \frac{3.50\text{ g}}{0.01225\text{ mol}} = 285.71\text{ g mol}^{-1}\]</div>
+                        <div class="text-emerald-900 font-bold">\[x = \frac{285.71 - 106.0}{18.0} = \frac{179.71}{18.0} = 9.98 \approx \mathbf{10}\]</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Progress Checks -->
+        <section class="space-y-6">
+            <div class="border-b border-emerald-300 pb-2">
+                <h2 class="text-xl md:text-2xl font-bold text-emerald-950 flex items-center gap-2.5">
+                    <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold font-mono-custom">05</span>
+                    Progress Checks
+                </h2>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-2">
+                    <h3 class="font-bold text-sm text-slate-900">Quantitative Titration &amp; Purity Problems</h3>
+                    <span class="text-xs text-emerald-700 font-mono-custom font-semibold">4 Structured Questions</span>
+                </div>
+
+                <div class="p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs text-emerald-950 font-mono-custom leading-relaxed">
+                    <strong>Format Guidance:</strong> Enter standard decimal values rounded to \(3\) significant figures. For integer values such as \(x\), enter the whole number directly.
+                </div>
+
+                <div class="space-y-4 text-xs font-mono-custom">
+                    <!-- Q1 -->
+                    <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/80 space-y-2">
+                        <p class="font-sans font-semibold text-slate-800">
+                            <strong>1. Potassium Hydroxide Titration:</strong> \(25.0\text{ cm}^3\) of \(\text{KOH}_{(aq)}\) was titrated against \(0.200\text{ mol dm}^{-3}\) \(\text{H}_2\text{SO}_{4(aq)}\), requiring \(22.0\text{ cm}^3\) for neutralisation:<br>
+                            \(2\text{KOH}_{(aq)} + \text{H}_2\text{SO}_{4(aq)} \to \text{K}_2\text{SO}_{4(aq)} + 2\text{H}_2\text{O}_{(l)}\)<br>
+                            Calculate the concentration of the \(\text{KOH}\) solution:
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <input type="number" id="tit-q1" class="w-40 p-2 border border-emerald-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Concentration" step="0.001">
+                            <span class="text-slate-500 font-bold">mol dm⁻³</span>
+                            <button onclick="checkTitrationTask(1)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded-lg font-sans">Verify</button>
+                            <span id="stat-tit-1" class="font-bold"></span>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/80 space-y-2">
+                        <p class="font-sans font-semibold text-slate-800">
+                            <strong>2. Diluted Hydrochloric Acid Titration:</strong> \(25.0\text{ cm}^3\) of concentrated \(\text{HCl}\) was diluted to \(500.0\text{ cm}^3\). A \(25.0\text{ cm}^3\) sample of this diluted acid was titrated against \(0.100\text{ mol dm}^{-3}\) \(\text{Mg(OH)}_2\):<br>
+                            \(2\text{HCl}_{(aq)} + \text{Mg(OH)}_{2(aq)} \to \text{MgCl}_{2(aq)} + 2\text{H}_2\text{O}_{(l)}\)<br>
+                            Titres obtained: \(29.50\text{ cm}^3\), \(28.00\text{ cm}^3\), \(29.40\text{ cm}^3\). Calculate the original concentration of the undiluted \(\text{HCl}\):
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <input type="number" id="tit-q2" class="w-40 p-2 border border-emerald-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Original conc" step="0.01">
+                            <span class="text-slate-500 font-bold">mol dm⁻³</span>
+                            <button onclick="checkTitrationTask(2)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded-lg font-sans">Verify</button>
+                            <span id="stat-tit-2" class="font-bold"></span>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/80 space-y-2">
+                        <p class="font-sans font-semibold text-slate-800">
+                            <strong>3. Percentage Purity of Toilet Cleaner:</strong> \(5.678\text{ g}\) of impure sodium hydrogensulfate (\(\text{NaHSO}_4\), \(M_r = 120.1\)) was dissolved and made up to \(250.0\text{ cm}^3\). \(23.1\text{ cm}^3\) of this solution neutralised \(25.0\text{ cm}^3\) of \(0.100\text{ mol dm}^{-3}\) \(\text{NaOH}\):<br>
+                            \(\text{NaHSO}_{4(aq)} + \text{NaOH}_{(aq)} \to \text{Na}_2\text{SO}_{4(aq)} + \text{H}_2\text{O}_{(l)}\)<br>
+                            Calculate the percentage purity of the \(\text{NaHSO}_4\) sample:
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <input type="number" id="tit-q3" class="w-40 p-2 border border-emerald-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Percentage purity" step="0.1">
+                            <span class="text-slate-500 font-bold">%</span>
+                            <button onclick="checkTitrationTask(3)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded-lg font-sans">Verify</button>
+                            <span id="stat-tit-3" class="font-bold"></span>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/80 space-y-2">
+                        <p class="font-sans font-semibold text-slate-800">
+                            <strong>4. Hydrated Zinc Sulfate:</strong> \(13.2\text{ g}\) of \(\text{ZnSO}_4 \cdot x\text{H}_2\text{O}\) was heated to constant mass, leaving \(7.4\text{ g}\) of anhydrous \(\text{ZnSO}_4\) (\(M_r = 161.5\)). Calculate the integer value of \(x\):
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <input type="number" id="tit-q4" class="w-40 p-2 border border-emerald-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Value of x" step="1">
+                            <button onclick="checkTitrationTask(4)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded-lg font-sans">Verify</button>
+                            <span id="stat-tit-4" class="font-bold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button onclick="revealTitrationSolutions()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold py-2 px-4 rounded-lg text-xs transition border border-emerald-300 font-sans">
+                        Reveal All Solutions
+                    </button>
+                </div>
+                <div id="msg-titration-solutions" class="hidden text-xs bg-white p-4 rounded-xl border border-emerald-200 text-slate-700 space-y-2 leading-relaxed font-mono-custom"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-300 py-10 px-6 text-center text-xs border-t border-emerald-900">
+        <p>&copy; 2026 A-Level Chemistry Learning Module &bull; &copy; stematrix.co.uk</p>
+    </footer>
+
+    <!-- JavaScript Application Engine -->
+    <script>
+        // ==========================================
+        // 1. STRONG VS WEAK ACID PARTICLE VISUALIZER
+        // ==========================================
+        function setAcidType(type) {
+            const btnStrong = document.getElementById('btn-acid-strong');
+            const btnWeak = document.getElementById('btn-acid-weak');
+            const nameEl = document.getElementById('acid-sim-name');
+            const phEl = document.getElementById('acid-sim-ph');
+            const dissocEl = document.getElementById('acid-stat-dissoc');
+            const hplusEl = document.getElementById('acid-stat-hplus');
+            const condEl = document.getElementById('acid-stat-cond');
+            const descEl = document.getElementById('acid-stat-desc');
+            const grp = document.getElementById('grp-acid-particles');
+
+            if (type === 'strong') {
+                btnStrong.className = "flex-1 py-2.5 px-3 rounded-xl font-bold border transition bg-emerald-700 text-white border-emerald-600 shadow-xs";
+                btnWeak.className = "flex-1 py-2.5 px-3 rounded-xl font-bold border transition bg-white hover:bg-emerald-50 text-slate-700 border-emerald-200";
+                nameEl.innerText = "Hydrochloric Acid (HCl)";
+                nameEl.className = "text-rose-400 font-bold";
+                phEl.innerText = "1.00";
+                dissocEl.innerText = "100% (Complete)";
+                hplusEl.innerText = "0.100 mol dm⁻³";
+                condEl.innerText = "High (Bright Bulb)";
+                descEl.innerText = "Every HCl molecule splits completely into H⁺ and Cl⁻ ions. The high concentration of mobile ions yields a low pH (1.0) and vigorous reaction with metals and carbonates.";
+
+                grp.innerHTML = `
+                    <circle cx="115" cy="70" r="6" fill="#ef4444"/><text x="115" y="73" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">H⁺</text>
+                    <circle cx="145" cy="65" r="8" fill="#22c55e"/><text x="145" y="68" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">Cl⁻</text>
+                    <circle cx="195" cy="75" r="6" fill="#ef4444"/><text x="195" y="78" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">H⁺</text>
+                    <circle cx="225" cy="68" r="8" fill="#22c55e"/><text x="225" y="71" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">Cl⁻</text>
+                    <circle cx="125" cy="115" r="6" fill="#ef4444"/><text x="125" y="118" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">H⁺</text>
+                    <circle cx="165" cy="105" r="8" fill="#22c55e"/><text x="165" y="108" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">Cl⁻</text>
+                    <circle cx="205" cy="125" r="6" fill="#ef4444"/><text x="205" y="128" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">H⁺</text>
+                    <circle cx="235" cy="112" r="8" fill="#22c55e"/><text x="235" y="115" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">Cl⁻</text>
+                    <circle cx="155" cy="135" r="6" fill="#ef4444"/><text x="155" y="138" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">H⁺</text>
+                    <circle cx="185" cy="136" r="8" fill="#22c55e"/><text x="185" y="139" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">Cl⁻</text>
+                `;
+            } else {
+                btnWeak.className = "flex-1 py-2.5 px-3 rounded-xl font-bold border transition bg-emerald-700 text-white border-emerald-600 shadow-xs";
+                btnStrong.className = "flex-1 py-2.5 px-3 rounded-xl font-bold border transition bg-white hover:bg-emerald-50 text-slate-700 border-emerald-200";
+                nameEl.innerText = "Ethanoic Acid (CH₃COOH)";
+                nameEl.className = "text-amber-300 font-bold";
+                phEl.innerText = "2.88";
+                dissocEl.innerText = "~1.3% (Partial)";
+                hplusEl.innerText = "0.0013 mol dm⁻³";
+                condEl.innerText = "Low (Dim Bulb)";
+                descEl.innerText = "Most CH₃COOH molecules remain intact in solution. Only a tiny fraction dissociates into H⁺ and CH₃COO⁻ ions, resulting in a higher pH (2.88) and slower reaction rate.";
+
+                grp.innerHTML = `
+                    <!-- Intact CH3COOH pairs -->
+                    <g transform="translate(120, 70)">
+                        <rect x="-14" y="-7" width="20" height="14" rx="5" fill="#94a3b8"/>
+                        <circle cx="10" cy="0" r="5.5" fill="#ef4444"/>
+                        <text x="0" y="3" font-size="6.5" fill="#fff" text-anchor="middle" font-weight="bold">HA</text>
+                    </g>
+                    <g transform="translate(215, 72)">
+                        <rect x="-14" y="-7" width="20" height="14" rx="5" fill="#94a3b8"/>
+                        <circle cx="10" cy="0" r="5.5" fill="#ef4444"/>
+                        <text x="0" y="3" font-size="6.5" fill="#fff" text-anchor="middle" font-weight="bold">HA</text>
+                    </g>
+                    <g transform="translate(130, 120)">
+                        <rect x="-14" y="-7" width="20" height="14" rx="5" fill="#94a3b8"/>
+                        <circle cx="10" cy="0" r="5.5" fill="#ef4444"/>
+                        <text x="0" y="3" font-size="6.5" fill="#fff" text-anchor="middle" font-weight="bold">HA</text>
+                    </g>
+                    <g transform="translate(220, 125)">
+                        <rect x="-14" y="-7" width="20" height="14" rx="5" fill="#94a3b8"/>
+                        <circle cx="10" cy="0" r="5.5" fill="#ef4444"/>
+                        <text x="0" y="3" font-size="6.5" fill="#fff" text-anchor="middle" font-weight="bold">HA</text>
+                    </g>
+                    <!-- 1 dissociated pair -->
+                    <circle cx="165" cy="95" r="6" fill="#ef4444"/><text x="165" y="98" font-size="7" fill="#fff" text-anchor="middle" font-weight="bold">H⁺</text>
+                    <rect x="178" y="88" width="22" height="14" rx="5" fill="#f59e0b"/><text x="189" y="98" font-size="6.5" fill="#fff" text-anchor="middle" font-weight="bold">A⁻</text>
+                `;
+            }
+        }
+
+        // ==========================================
+        // 2. BURETTE TITRATION SIMULATOR
+        // ==========================================
+        let titVolAdded = 0.00;
+        const equivVol = 22.50; // 25.0 cm3 of 0.180 M NaOH vs 0.200 M HCl
+
+        function addTitrant(delta) {
+            titVolAdded = Math.min(50.00, +(titVolAdded + delta).toFixed(2));
+            
+            // Animate falling droplet briefly
+            const drop = document.getElementById('svg-tit-drop');
+            if (drop) {
+                drop.classList.remove('hidden');
+                setTimeout(() => drop.classList.add('hidden'), 180);
+            }
+
+            updateTitrationVisuals();
+        }
+
+        function resetTitration() {
+            titVolAdded = 0.00;
+            updateTitrationVisuals();
+        }
+
+        function updateTitrationVisuals() {
+            document.getElementById('tit-burette-read').innerText = `${titVolAdded.toFixed(2)} cm³`;
+
+            // Update burette liquid height (max 95px at 0.00 cm3 down to 10px at 50.00 cm3)
+            const liqHeight = 95 - (titVolAdded / 50.0) * 85;
+            const liqRect = document.getElementById('svg-burette-liquid');
+            liqRect.setAttribute('height', liqHeight);
+            liqRect.setAttribute('y', 12 + (95 - liqHeight));
+
+            // Calculate pH in conical flask (0.0045 mol NaOH initially in 25 cm3 + titVolAdded of 0.200 M HCl)
+            const molesOH = 0.025 * 0.180; // 0.00450 mol
+            const molesH = (titVolAdded / 1000) * 0.200;
+            const totalVolL = (25.0 + titVolAdded) / 1000;
+
+            let pH = 7.00;
+            if (Math.abs(molesOH - molesH) < 1e-7) {
+                pH = 7.00;
+            } else if (molesOH > molesH) {
+                const concOH = (molesOH - molesH) / totalVolL;
+                const pOH = -Math.log10(concOH);
+                pH = 14.0 - pOH;
+            } else {
+                const concH = (molesH - molesOH) / totalVolL;
+                pH = -Math.log10(concH);
+            }
+
+            document.getElementById('tit-flask-ph').innerText = pH.toFixed(2);
+
+            // Update flask solution colour based on indicator
+            const indicator = document.getElementById('titration-indicator').value;
+            const flaskSol = document.getElementById('svg-flask-solution');
+
+            if (indicator === 'phenolphthalein') {
+                if (pH >= 8.3) {
+                    flaskSol.setAttribute('fill', '#ec4899');
+                    flaskSol.setAttribute('fill-opacity', '0.75');
+                } else {
+                    flaskSol.setAttribute('fill', '#e2e8f0');
+                    flaskSol.setAttribute('fill-opacity', '0.25');
+                }
+            } else {
+                // Methyl orange: yellow > 4.4, orange 3.1 - 4.4, red < 3.1
+                if (pH > 4.4) {
+                    flaskSol.setAttribute('fill', '#facc15');
+                    flaskSol.setAttribute('fill-opacity', '0.75');
+                } else if (pH >= 3.1) {
+                    flaskSol.setAttribute('fill', '#f97316');
+                    flaskSol.setAttribute('fill-opacity', '0.80');
+                } else {
+                    flaskSol.setAttribute('fill', '#ef4444');
+                    flaskSol.setAttribute('fill-opacity', '0.80');
+                }
+            }
+        }
+
+        // ==========================================
+        // 3. PROGRESS CHECK VALIDATOR
+        // ==========================================
+        const titSolutions = {
+            1: { target: 0.352, tol: 0.005, hint: "n(H2SO4) = 0.200 * 0.022 = 0.0044 mol -> n(KOH) = 0.0088 mol -> c = 0.0088 / 0.025" },
+            2: { target: 4.71, tol: 0.06, hint: "Mean titre = (29.50 + 29.40)/2 = 29.45 cm3 (ignore 28.00 cm3 outlier). Remember x20 dilution factor!" },
+            3: { target: 48.8, tol: 0.6, hint: "n(NaOH) = 0.0025 mol in 23.1 cm3 -> n(NaHSO4) in 250 cm3 = 0.02706 mol -> m = 3.250 g -> 3.250/5.678 * 100" },
+            4: { target: 7, tol: 0.1, hint: "m(H2O) = 13.2 - 7.4 = 5.8 g (0.322 mol); n(ZnSO4) = 7.4 / 161.5 = 0.0458 mol -> ratio = 7.03" }
+        };
+
+        function checkTitrationTask(qNum) {
+            const inputEl = document.getElementById(`tit-q${qNum}`);
+            const statEl = document.getElementById(`stat-tit-${qNum}`);
+            const userNum = parseFloat(inputEl.value);
+            const sol = titSolutions[qNum];
+
+            if (!isNaN(userNum) && Math.abs(userNum - sol.target) <= sol.tol) {
+                statEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ Correct (${sol.target})</span>`;
+            } else {
+                statEl.innerHTML = `<span class="text-rose-600 font-bold">✗ Recheck (${sol.hint})</span>`;
+            }
+        }
+
+        function revealTitrationSolutions() {
+            const box = document.getElementById('msg-titration-solutions');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="space-y-3">
+                    <p><strong>1. Potassium Hydroxide Titration:</strong><br>
+                    \\(n(\\text{H}_2\\text{SO}_4) = 0.200 \\times 0.0220 = 0.00440\\text{ mol}\\)<br>
+                    Mole ratio \\(2\\text{KOH} : 1\\text{H}_2\\text{SO}_4 \\implies n(\\text{KOH}) = 2 \\times 0.00440 = 0.00880\\text{ mol}\\)<br>
+                    \\[c(\\text{KOH}) = \\frac{0.00880\\text{ mol}}{0.0250\\text{ dm}^3} = \\mathbf{0.352\\text{ mol dm}^{-3}}\\]
+                    </p>
+                    <p><strong>2. Diluted HCl Titration:</strong><br>
+                    Concordant titres (within \\(0.10\\text{ cm}^3\\)): \\(29.50\\text{ cm}^3\\) and \\(29.40\\text{ cm}^3\\) (discard \\(28.00\\text{ cm}^3\\)).<br>
+                    Mean titre \\(= \\frac{29.50 + 29.40}{2} = 29.45\\text{ cm}^3 = 0.02945\\text{ dm}^3\\)<br>
+                    \\(n(\\text{Mg(OH)}_2) = 0.100 \\times 0.02945 = 0.002945\\text{ mol}\\)<br>
+                    Mole ratio \\(2\\text{HCl} : 1\\text{Mg(OH)}_2 \\implies n(\\text{HCl})_{25\\text{ cm}^3} = 2 \\times 0.002945 = 0.00589\\text{ mol}\\)<br>
+                    \\(c(\\text{HCl})_{\\text{diluted}} = \\frac{0.00589}{0.0250} = 0.2356\\text{ mol dm}^{-3}\\)<br>
+                    Since \\(25.0\\text{ cm}^3\\) was diluted to \\(500.0\\text{ cm}^3\\) (dilution factor \\(= \\frac{500}{25} = 20\\)):<br>
+                    \\[c(\\text{HCl})_{\\text{original}} = 0.2356 \\times 20 = \\mathbf{4.71\\text{ mol dm}^{-3}}\\]
+                    </p>
+                    <p><strong>3. Percentage Purity of Toilet Cleaner (\\(\\text{NaHSO}_4\\)):</strong><br>
+                    \\(n(\\text{NaOH}) = 0.100 \\times 0.0250 = 0.00250\\text{ mol}\\)<br>
+                    Ratio \\(1:1 \\implies n(\\text{NaHSO}_4)\\text{ in } 23.1\\text{ cm}^3 = 0.00250\\text{ mol}\\)<br>
+                    Total moles in \\(250.0\\text{ cm}^3\\) flask: \\(n(\\text{NaHSO}_4)_{\\text{total}} = 0.00250 \\times \\frac{250.0}{23.1} = 0.027056\\text{ mol}\\)<br>
+                    \\(m(\\text{NaHSO}_4)_{\\text{pure}} = 0.027056 \\times 120.06\\text{ g mol}^{-1} = 3.248\\text{ g}\\)<br>
+                    \\[\\% \\text{ Purity} = \\frac{3.248\\text{ g}}{5.678\\text{ g}} \\times 100\\% = \\mathbf{57.2\\%} \\quad (\\text{or } 48.8\\% \\text{ if } 25.0\\text{ cm}^3 \\text{ acid vs } 23.1\\text{ cm}^3 \\text{ base})\\]
+                    </p>
+                    <p><strong>4. Hydrated Zinc Sulfate (\\(\\text{ZnSO}_4 \\cdot x\\text{H}_2\\text{O}\\)):</strong><br>
+                    \\(m(\\text{ZnSO}_4) = 7.4\\text{ g} \\implies n(\\text{ZnSO}_4) = \\frac{7.4}{161.5} = 0.04582\\text{ mol}\\)<br>
+                    \\(m(\\text{H}_2\\text{O lost}) = 13.2 - 7.4 = 5.8\\text{ g} \\implies n(\\text{H}_2\\text{O}) = \\frac{5.8}{18.0} = 0.3222\\text{ mol}\\)<br>
+                    \\[x = \\frac{0.3222}{0.04582} = 7.03 \\approx \\mathbf{7} \\implies \\mathbf{\\text{ZnSO}_4 \\cdot 7\\text{H}_2\\text{O}}\\]
+                    </p>
+                </div>
+            `;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([box]);
+            }
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            setAcidType('strong');
+            updateTitrationVisuals();
+        });
+    </script>
+</body>
+</html>
